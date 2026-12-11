@@ -1,7 +1,8 @@
 from pointMass import PointMass
 from vector import Vector
-from render3d import Canvas
 from sim import Sim
+from raytracing.raytracer import RayTracer, Light
+from raytracing.render3dRT import Canvas
 
 
 def main():
@@ -15,7 +16,7 @@ def main():
 
     sim = Sim([sun, pt1, pt2, pt3, pt4])
 
-    canvas = Canvas(720, 600, 16, sim)
+    canvas = Canvas(900, 900, 1, sim, renderScale=0.5)
 
     canvas.run()
 
