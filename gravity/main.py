@@ -16,7 +16,7 @@ def main():
 
     sim = Sim([sun, pt1, pt2, pt3, pt4])
 
-    canvas = Canvas(900, 900, 1, sim, renderScale=0.5)
+    canvas = Canvas(900, 900, 1, sim, renderScale=2.0)
 
     canvas.run()
 

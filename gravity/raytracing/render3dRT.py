@@ -18,6 +18,7 @@ class Canvas:
         self.sizeX = x
         self.sizeY = y
         self.tickSpeed = tickSpeed
+        self.stepsPerSecond = 30
         self.sim = sim
         self.offsets = []
 
@@ -42,7 +43,7 @@ class Canvas:
         if not SDL_Init(SDL_INIT_VIDEO):
             raise RuntimeError(f"SDL_Init Error: {self._err()}")
 
-        self.window = SDL_CreateWindow(b"Gravity Sim (ray traced)", self.sizeX, self.sizeY, 0)
+        self.window = SDL_CreateWindow(b"Gravity Sim", self.sizeX, self.sizeY, 0)
         if not self.window:
             SDL_Quit()
             raise RuntimeError(f"SDL_CreateWindow Error: {self._err()}")
@@ -86,11 +87,24 @@ class Canvas:
     def run(self):
         self.running = True
         self.event = SDL_Event()
+        last = SDL_GetTicks()
+        accum = 0.0
 
         while self.running:
             while SDL_PollEvent(byref(self.event)):
                 if self.event.type == SDL_EVENT_QUIT:
                     self.running = False
+
+            now = SDL_GetTicks()
+            accum -= (now - last)/1000.0
+            last = now
+            steps = int(accum * self.stepsPerSecond)
+            accum -= steps / self.stepsPerSecond
+
+            self.handleInput()
+            for _ in range(min(steps, 5)):
+                self.sim.update()
+            self.createOffsets()
 
             self.handleInput()
             self.sim.update()
