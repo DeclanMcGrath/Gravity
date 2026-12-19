@@ -1,5 +1,5 @@
 import math
-from vector import Vector
+from gravsim.physics.vector import Vector
 
 class PointMass:
     def __init__(self, posVec, velVec, mass, radius, surfaceTemp):

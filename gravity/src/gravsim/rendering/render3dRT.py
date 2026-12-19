@@ -6,9 +6,9 @@ import numpy as np
 from sdl3 import *
 
 
-from sim import Sim
-from camera3d import Camera
-from raytracing.raytracer import RayTracer, Light
+from gravsim.physics.sim import Sim
+from gravsim.rendering.camera3d import Camera
+from gravsim.rendering.raytracing.raytracer import RayTracer, Light
 
 class Canvas:
     PLANET_COLORS = [(90, 160, 255), (120, 220, 130), (240, 120, 120), (200, 160, 255)]

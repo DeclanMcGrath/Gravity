@@ -1,6 +1,6 @@
 import math
-from pointMass import PointMass
-from vector import Vector
+from gravsim.physics.pointMass import PointMass
+from gravsim.physics.vector import Vector
 
 class Sim:
     G = 6.6743 * pow(10, -11) # get scipy and put in the actual G number
@@ -19,7 +19,7 @@ class Sim:
         p2 = pm2.getPosVec().getCartesian()
         diff = [p2[i] - p1[i] for i in range(3)]
         r = math.sqrt(sum(d * d for d in diff) + 0.25)   # +0.25 softner for close encounters between bodies
-        return [Sim.G * pm1.getMass() * pm2.getMass() / (d ** 2) for d in diff]
+        return [Sim.G * pm1.getMass() * pm2.getMass() / (d ** 2 + 0.25) for d in diff]
     
     @staticmethod
     def calcCenterMass(points):

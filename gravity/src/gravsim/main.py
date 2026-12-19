@@ -1,8 +1,8 @@
-from pointMass import PointMass
-from vector import Vector
-from sim import Sim
-from raytracing.raytracer import RayTracer, Light
-from raytracing.render3dRT import Canvas
+from gravsim.physics.pointMass import PointMass
+from gravsim.physics.vector import Vector
+from gravsim.physics.sim import Sim
+from gravsim.rendering.render3dRT import Canvas
+from gravsim.rendering.raytracing.raytracer import RayTracer, Light
 
 
 def main():
