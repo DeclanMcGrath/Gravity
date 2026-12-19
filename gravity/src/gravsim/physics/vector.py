@@ -7,11 +7,11 @@ class Vector:
         self.z = args[2]
     
     def getSpherical(self):
-        mRho = math.sqrt(math.pow(self.x, 2) + math.pow(self.y, 2) + math.pow(self.z, 2))
+        mRho = math.sqrt(self.x**2 + self.y**2 + self.z**2)
         if mRho == 0:
             return [0, 0, 0]
-        mPhi = math.acos(self.z / mRho)
-        mTheta = math.atan2(self.y, self.x)
+        mPhi = math.acos(self.z / mRho) # x:y axis angle
+        mTheta = math.atan(self.y, self.x) # x:z axis angle
         return [mRho, mTheta, mPhi]
     
     def sphToCar(self):

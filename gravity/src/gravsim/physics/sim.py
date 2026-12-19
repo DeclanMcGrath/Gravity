@@ -18,7 +18,9 @@ class Sim:
         p1 = pm1.getPosVec()
         p2 = pm2.getPosVec()
         diff = p1.subtract(p2).getSpherical()
-        diff[0] = Sim.G * pm2.getMass() / ((diff[0] * 10**9)**2 + .1)
+        if (diff[0] < .1 & diff[1] < .1 & diff[2] < .1):
+            return [0,0,0]
+        diff[0] = Sim.G * pm2.getMass() / ((diff[0] * 10**9)**2 + 1)
         return Vector(diff).sphToCar()
         
         """p1 = pm1.getPosVec().getCartesian()
