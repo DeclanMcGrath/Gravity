@@ -19,7 +19,7 @@ class Sim:
         p2 = pm2.getPosVec().getCartesian()
         diff = [p2[i] - p1[i] for i in range(3)]
         r = math.sqrt(sum(d * d for d in diff) + 0.25)   # +0.25 softner for close encounters between bodies
-        return [Sim.G * pm2.getMass() * d / r ** 3 for d in diff]
+        return [Sim.G * pm1.getMass() * pm2.getMass() / (d ** 3) for d in diff]
     
     @staticmethod
     def calcCenterMass(points):
