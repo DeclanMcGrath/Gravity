@@ -15,11 +15,17 @@ class Sim:
 
     @staticmethod
     def calcGravAccel(pm1, pm2): # F_g = G * m1 * m2 / r^2  ∴  a = G * m1 / r^2
-        p1 = pm1.getPosVec().getCartesian()
+        p1 = pm1.getPosVec()
+        p2 = pm2.getPosVec()
+        diff = p1.subtract(p2).getSpherical()
+        diff[0] = Sim.G * pm2.getMass() / ((diff[0] * 10**9)**2 + .1)
+        return Vector(diff).sphToCar()
+        
+        """p1 = pm1.getPosVec().getCartesian()
         p2 = pm2.getPosVec().getCartesian()
         diff = [p2[i] - p1[i] for i in range(3)]
         r = math.sqrt(sum(d * d for d in diff) + 0.25)   # +0.25 softner for close encounters between bodies
-        return [Sim.G * pm1.getMass() * pm2.getMass() / (d ** 2 + 0.25) for d in diff]
+        return [Sim.G * pm1.getMass() * pm2.getMass() / (d ** 2 + 0.25) for d in diff]"""
     
     @staticmethod
     def calcCenterMass(points):

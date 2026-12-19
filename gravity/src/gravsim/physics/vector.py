@@ -14,6 +14,9 @@ class Vector:
         mTheta = math.atan2(self.y, self.x)
         return [mRho, mTheta, mPhi]
     
+    def sphToCar(self):
+        return [self.x*math.cos(self.y)*math.sin(self.z), self.x*math.sin(self.y)*math.sin(self.z), math.x*math.cos(self.z)]
+    
     def getCartesian(self):
         return [self.x, self.y, self.z]
 
